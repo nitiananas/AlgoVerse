@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <nav class="sidebar">
+            <div class="logo">AlgoVerse</div>
+            <ul class="nav-links">
+                <li><a href="#" data-section="sorting" class="active">Sorting</a></li>
+                <li><a href="#" data-section="trees">Trees</a></li>
+                <li><a href="#" data-section="graphs">Graphs</a></li>
+                <li><a href="#" data-section="pathfinding">Pathfinding</a></li>
+                <li><a href="#" data-section="complexity">Complexity</a></li>
+            </ul>
+            <button id="theme-toggle">Dark mode</button>
+        </nav>
+        <main class="content">
+            <section id="sorting" class="section active">
+                <h1>Sorting Algorithm</h1>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <input id="array-input" type="text" placeholder="e.g. 5,3,8,1,9,2">
+                    <button id="set-array">Set array</button>
+                    <button id="random-array">Random</button>
+                    <select id="algo-select">
+                        <option value="bubble">Bubble sort</option>
+                        <option value="selection">Selection sort</option>
+                        <option value="insertion">Insertion sort</option>
+                        <option value="merge">Merge sort</option>
+                        <option value="quick">Quick sort</option>
+                        <option value="heap">Heap sort</option>
+                    </select>
+                </div>
+                 <!-- Playback -->
+                <div class="playback">
+                    <button id="play-pause">Play</button>
+                    <button id="step-back">← Step</button>
+                    <button id="step-fwd">Step →</button>
+                    <label>Speed
+                        <input id="speed" type="range" min="1" max="10" value="5">
+                    </label>
+                    <span id="frame-counter">Frame 0/0</span>
+                </div>
+                  <!-- Stats -->
+                <div class="stats-row">
+                    <span>Comparisons: <strong id="cmp-count">0</strong></span>
+                    <span>Swaps: <strong id="swap-count">0</strong></span>
+                </div>
+                 <!-- Canvas -->
+                <svg id="sort-svg" width="100%" height="320"></svg>
+            </section>
+            <section id="trees" class="section">
+                <h1>Binary Search Tree</h1>
+                <!-- Controls -->
+                <div class="controls">
+                    <input id="bst-input" type="number" placeholder="Enter value">
+                    <button id="bst-insert">Insert</button>
+                    <button id="bst-delete">Delete</button>
+                    <button id="bst-search">Search</button>
+                    <button id="bst-clear">Clear Tree</button>
+                </div>
+                 <!-- Traversal -->
+                <div class="controls">
+                    <span style="font-size:13px;color:var(--text2)">Traversal:</span>
+                    <button class="trav-btn" data-trav="inorder">In-order</button>
+                    <button class="trav-btn" data-trav="preorder">Pre-order</button>
+                    <button class="trav-btn" data-trav="postorder">Post-order</button>
+                    <button class="trav-btn" data-trav="levelorder">Level-order</button>
+                </div>
+                <!-- Playback (reuse same style as sorting) -->
+                <div class="playback">
+                    <button id="tree-play">Play</button>
+                    <button id="tree-step-back">← Step</button>
+                    <button id="tree-step-fwd">Step →</button>
+                    <label>Speed <input id="tree-speed" type="range" min="1" max="10" value="4"></label>
+                    <span id="tree-frame-counter">–</span>
+                </div>
+                <!-- Result output -->
+                <div id="traversal-result" style="font-size:13px;color:var(--text2);margin-bottom:1rem;min-height:20px"></div>
+                <!-- Tree canvas -->
+                <svg id="tree-svg" width="100%" height="420" style="display:block;overflow:visible"></svg>
+            </section>
+            <section id="graphs" class="section">
+                <h1>Graphs</h1><p>Coming Day 3</p>
+            </section>
+            <section id="pathfinding" class="section">
+                <h1>Pathfinding</h1><p>Coming Day 4</p>
+            </section>
+            <section id="complexity" class="section">
+                <h1>Complexity</h1><p>Coming Day 5</p>
+            </section>
+        </main>
+    </div>
+    <script src="js/algorithm/sorting.js"></script>
+    <script src="js/visualizers/sortingVisualizer.js"></script>
+    <script src="js/algorithms/bst.js"></script>
+    <script src="js/visualizers/treeVisualizer.js"></script>
+</body>
+</html>

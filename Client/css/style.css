@@ -1,0 +1,107 @@
+:root {
+  --bg:       #ffffff;
+  --bg2:      #f5f5f5;
+  --surface:  #ffffff;
+  --border:   #e0e0e0;
+  --text:     #1a1a1a;
+  --text2:    #666666;
+  --purple:   #534AB7;
+  --green:    #1D9E75;
+  --amber:    #EF9F27;
+  --red:      #E24B4A;
+  --gray:     #888780;
+  --sidebar-w: 200px;
+}
+[data-theme="dark"] {
+  --bg:      #1a1a1a;
+  --bg2:     #242424;
+  --surface: #2a2a2a;
+  --border:  #3a3a3a;
+  --text:    #f0f0f0;
+  --text2:   #999999;
+}
+/* ── RESET ── */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+body { 
+    font-family: system-ui, sans-serif; 
+    background: var(--bg);
+    color: var(--text); 
+}
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 1rem;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  position: fixed; top: 0; left: 0; height: 100vh;
+}
+.logo{
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--purple);
+}
+.nav-links{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.nav-links a{
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all .15s;
+}
+.nav-links a:hover, .nav-links a.active {
+    background: var(--purple);
+    color: #fff;
+}
+.content { 
+    margin-left: var(--sidebar-w); 
+    padding: 2rem; 
+    flex: 1;
+}
+.section{
+    display: none;
+}
+.section.active{
+    display: block;
+}
+h1 { 
+    font-size: 22px;
+    font-weight: 500; 
+    margin-bottom: 1.25rem; 
+}
+.controls, .playback {
+    display: flex;
+    gap: 8px; 
+    align-items: center;
+    flex-wrap: wrap; 
+    margin-bottom: 1rem;
+}
+input, select {
+  padding: 7px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 13px;
+}
+button {
+  padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text);
+  font-size: 13px; cursor: pointer; transition: background .15s;
+}
+button:hover { background: var(--bg2); }
+.stats-row { display: flex; gap: 1.5rem; font-size: 13px;
+             color: var(--text2); margin-bottom: 1rem; }
+/* ── SORT SVG BARS ── */
+.sort-bar { transition: none; }
+/* ── THEME TOGGLE ── */
+#theme-toggle { 
+    margin-top: auto;
+}
