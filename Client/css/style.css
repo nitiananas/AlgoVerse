@@ -105,3 +105,27 @@ button:hover { background: var(--bg2); }
 #theme-toggle { 
     margin-top: auto;
 }
+/*Tree Section*/
+#tree-svg circle { transition: fill 0.2s; }
+
+.trav-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.trav-btn:hover {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+
+#traversal-result {
+  padding: 6px 0;
+  font-family: var(--font-mono, monospace);
+  letter-spacing: 0.03em;
+}
